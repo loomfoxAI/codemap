@@ -1,0 +1,10 @@
+[package]
+name = "loomfox-codemap"
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+description = "A code map for coding agents: a Rust port of SpannerCG's local mode"
+repository = "https://github.com/loomfoxAI/codemap"
+publish = false
+
+[dependencies]

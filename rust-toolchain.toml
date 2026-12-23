@@ -1,0 +1,5 @@
+[toolchain]
+# Matches loomfoxAI/loomfox, which depends on this crate.
+channel = "1.100.0"
+profile = "minimal"
+components = ["clippy", "rustfmt"]
