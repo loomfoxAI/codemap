@@ -36,10 +36,12 @@ setup and was graded against an answer key.
 | Repository | Files | Runs | Tokens with SpannerCG |
 | --- | --- | --- | --- |
 | Three of our own repos | 43 to 640 | 180 | +2% |
-| microsoft/vscode | 21,759 | 90 | +36% (full install), +28% (no prompt hook) |
+| microsoft/vscode | 21,759 | 90 | +36% (CLI install), +28% (CLI install without the prompt hook) |
+| microsoft/vscode, Claude Code plugin | 21,759 | 30 | +62% (+38% without the plugin's fixed skill context) |
 
 Answers were equally correct in every setup. Claude Code already finds code cheaply with plain
-search, even in a large repository, and the map's answers and extra turns cost more than the
-searches they replace. Indexing vscode also took 3 minutes, 6.5 GB of memory and 2.35 GB of disk.
+search, even in a large repository. The plugin's skill got the agent to call `explore` in 26 of 30
+runs and cut turns from 7 to 5.5, but each `explore` answer is large enough that tokens still went
+up: using the map more made it cost more. Indexing vscode also took 3 minutes, 6.5 GB of memory and 2.35 GB of disk.
 
 A port that behaves the same would not save tokens, so we stopped here.
