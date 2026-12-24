@@ -27,4 +27,19 @@ self-update, telemetry and the background daemon.
 
 ## Status
 
-Repository created. The port has not started.
+Shelved on 2026-12-24, before the port started. This repository is archived.
+
+Before porting, we measured SpannerCG 0.1.19 as it is, with Claude Code (Opus 5.5, read-only
+tools) answering written code questions with and without it. Every question ran three times per
+setup and was graded against an answer key.
+
+| Repository | Files | Runs | Tokens with SpannerCG |
+| --- | --- | --- | --- |
+| Three of our own repos | 43 to 640 | 180 | +2% |
+| microsoft/vscode | 21,759 | 90 | +36% (full install), +28% (no prompt hook) |
+
+Answers were equally correct in every setup. Claude Code already finds code cheaply with plain
+search, even in a large repository, and the map's answers and extra turns cost more than the
+searches they replace. Indexing vscode also took 3 minutes, 6.5 GB of memory and 2.35 GB of disk.
+
+A port that behaves the same would not save tokens, so we stopped here.
